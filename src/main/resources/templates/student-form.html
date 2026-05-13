@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Student Form</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+<div class="container">
+    <h1 th:text="${studentDto.id} == null ? 'Register Student' : 'Edit Student'"></h1>
+    <form th:action="${studentDto.id} == null ? @{/students} : @{/students/update/{id}(id=${studentDto.id})}" th:object="${studentDto}" method="post">
+        <div class="form-field">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" th:field="*{firstName}" />
+            <div th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}" class="error"></div>
+        </div>
+        <div class="form-field">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" th:field="*{lastName}" />
+            <div th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}" class="error"></div>
+        </div>
+        <div class="form-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" th:field="*{email}" />
+            <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error"></div>
+        </div>
+        <div class="button-row">
+            <button type="submit">Save</button>
+            <a class="button secondary" th:href="@{/students}">Cancel</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
